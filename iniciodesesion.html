@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Inicio de sesión</title>
+
+    <style>
+
+
+
+        body {
+
+            background-color: #eeeeee;
+
+            font-family: Arial;
+
+        }
+
+       
+        .cuadro {
+
+            width: 300px;
+
+            margin: 100px auto;
+
+            padding: 25px;
+
+            background-color: white;
+
+            border: 2px solid gray;
+
+            text-align: center;
+
+        }
+
+        .dato {
+
+            font-size: 18px;
+
+        }
+
+        .entra {
+
+            padding: 8px;
+
+            width: 90%;
+
+        }
+
+        .btn {
+
+            padding: 10px 25px;
+
+            background-color: #3498db;
+
+            color: white;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+        .resu {
+
+            font-weight: bold;
+
+        }
+
+         .boton-inicio {
+            display: inline-block;
+    
+            margin-top: 15px;
+    
+            padding: 10px 20px;
+    
+            background: #ffc800;
+    
+            color: #000;
+            
+            border-radius: 5px;
+            
+            text-decoration: none;
+            
+            font-weight: bold;
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="cuadro">
+
+        <legend class="dato">Inicio de sesión</legend>
+
+        <br><br>
+
+        <label class="dato">Usuario</label>
+
+        <br><br>
+
+        <input class="entra" type="text" id="usu">
+
+        <br><br>
+
+        <label class="dato">Contraseña</label>
+
+        <br><br>
+
+        <input class="entra" type="password" id="con">
+
+        <br><br>
+
+        <button id="bot" class="btn">Ingreso</button>
+
+        <br><br>
+
+        <label id="res" class="resu"></label>
+
+        
+
+    </div>
+
+    <script>
+
+        document.getElementById("bot").addEventListener("click", () => {
+
+            const si = String(document.getElementById("usu").value);
+
+            const di = String(document.getElementById("con").value);
+
+            if(si == "Sonrisas")
+
+            {
+
+                if(di == "Boutique")
+
+                {
+
+                    document.getElementById("res").textContent = "INGRESO CORRECTO";
+                    window.location.href='index.html'
+                }
+
+            }
+
+            if(si == "Sonrisas")
+
+            {
+
+                if(di != "Boutique")
+
+                {
+
+                    document.getElementById("res").textContent = "CONTRASEÑA INCORRECTA";
+
+                }
+
+            }
+
+            if(si != "Sonrisas")
+
+            {
+
+                if(di == "Boutique")
+
+                {
+
+                    document.getElementById("res").textContent = "USUARIO INCORRECTO";
+
+                }
+
+            }
+
+            if(si != "Sonrisas")
+
+            {
+
+                if(di != "Boutique")
+
+                {
+
+                    document.getElementById("res").textContent = "USUARIO Y CONTRASEÑA INCORRECTOS";
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+

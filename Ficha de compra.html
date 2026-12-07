@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ficha de Contacto</title>
+</head>
+<style>
+
+        body {
+
+            background-color: #eeeeee;
+
+            font-family: Arial;
+
+            text-align: center;
+
+        }
+
+        div {
+
+            background-color:#ffc800;
+
+            width: 400px;
+
+            margin: 50px auto;
+
+            padding: 35px;
+
+            border-radius: 10px;
+
+        }
+
+        input {
+
+            padding: 5px;
+
+            margin: 5px;
+
+            border: 1px solid gray;
+
+            border-radius: 5px;
+
+        }
+
+        button {
+
+            background-color: blue;
+
+            color: white;
+
+            padding: 10px 20px;
+
+            border: none;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            margin: 10px;
+
+        }
+
+        button:hover {
+
+            background-color: #15539c;
+
+        }
+
+        label {
+
+            font-weight: bold;
+
+        }
+
+        #total {
+
+            width: 100px;
+
+        }
+
+    </style>
+<body>
+
+<div>
+    <div><input type="number" placeholder="Numero 1" id="N1"></div>
+    <div><input type="number" placeholder="Numero 2" id="N2"></div>
+    <div><input type="number" placeholder="Numero 3" id="N3"></div>
+    <div><input type="number" placeholder="Numero 4" id="N4"></div>
+    <div><input type="number" placeholder="Numero 5" id="N5"></div>
+    <div><input type="number" placeholder="Numero 6" id="N6"></div>
+
+    <br>
+
+    <button id="pagar">Pagar</button>
+
+    <br><br>
+
+    <label for="total">
+        TU CARRITO ACUMULA LA CANTIDAD DE $
+    </label>
+
+    <input type="number" id="total" readonly disabled>
+
+    <br><br>
+
+    <button id="comprar" style="display:none;">
+        Comprar
+    </button>
+
+    <p id="res"></p>
+</div>
+
+<script>
+
+const inputTotal = document.getElementById('total');
+const btnComprar = document.getElementById('comprar');
+
+document.getElementById('pagar').addEventListener('click', () => {
+
+    const n1 = Number(document.getElementById('N1').value);
+    const n2 = Number(document.getElementById('N2').value);
+    const n3 = Number(document.getElementById('N3').value);
+    const n4 = Number(document.getElementById('N4').value);
+    const n5 = Number(document.getElementById('N5').value);
+    const n6 = Number(document.getElementById('N6').value);
+
+    const resultado = n1 + n2 + n3 + n4 + n5 + n6;
+
+    inputTotal.value = resultado;
+
+    btnComprar.style.display = 'inline-block';
+
+});
+
+btnComprar.addEventListener('click', () => {
+
+    const totalIngresado = inputTotal.value;
+
+    if (totalIngresado.trim() === "" || Number(totalIngresado) <= 0) {
+
+        document.getElementById('res').textContent =
+        "El total a pagar debe ser mayor a 0";
+
+        return;
+    }
+
+    localStorage.setItem('totalGuardado', totalIngresado);
+
+    window.location.href ="Variables.html";
+
+});
+
+</script>
+
+</body>
+</html>

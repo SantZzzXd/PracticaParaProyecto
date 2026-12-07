@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubicación</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #dce3ec);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .tarjeta {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: #e67e22;
+      border-radius: 2px;
+      margin: 8px auto;
+    }
+
+    p {
+      color: #6b7785;
+      margin-bottom: 16px;
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 450px;
+      border: 0;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tarjeta">
+    <h1>Mercado Santa Inés</h1>
+    <p>Aquí nos encuentras</p>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3756.0934909471544!2d-99.07138415971981!3d19.708643431882926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f34875500b01%3A0x617c02ff754fdb19!2zTUVSQ0FETyAiU0FOVEEgSU7DiVMi!5e0!3m2!1ses-419!2smx!4v1796668710571!5m2!1ses-419!2smx" title="Mapa del Mercado Santa Inés" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+
+</body>
+</html>
